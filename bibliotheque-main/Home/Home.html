@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibliothèque en Ligne</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icon -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="Home.css">
+</head>
+<body>
+  <header style="background-color: #1e272e; color: white; position: fixed; top: 0; width: 100%; z-index: 1030;" class="py-3 shadow-sm">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="logo fs-3">📚 Ma Bibliothèque</div>
+
+      
+          <!-- Navigation -->
+          <nav>
+            <ul class="nav d-flex align-items-center"> 
+              <li class="nav-item"><a class="nav-link text-white" href="/Home/Home.html">Accueil</a></li>
+          
+              <a class="nav-link text-white dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Catalogue
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                  <li><a class="dropdown-item" href="fiction.html">Fiction</a></li>
+                  <li><a class="dropdown-item" href="non-fiction.html">Non-fiction</a></li>
+                  <li><a class="dropdown-item" href="/Catalogue/Science.html">Science</a></li>
+                  <li><a class="dropdown-item" href="history.html">Histoire</a></li>
+                  <li><a class="dropdown-item" href="mystery.html">Mystère</a></li>
+              </ul>
+        
+              <li class="nav-item"><a class="nav-link text-white" href="/Contact/Contact.html">Contact</a></li>
+              <li class="nav-item"><a class="nav-link text-white" href="#services">Service</a></li>
+      
+              <li class="nav-item ms-auto"> 
+                <a class="nav-link text-white" href="/Login/Login.html">
+                  <i class="fas fa-user-circle" style="font-size: 24px; margin-right: 5px;"></i>
+                </a>
+              </li>
+
+              <li class="nav-item ms-3">
+                <a class="nav-link text-white" href="#" data-bs-toggle="modal" data-bs-target="#cartModal">
+                  <i class="fas fa-shopping-cart" style="font-size: 24px;"></i>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+
+
+<!-- Hero Section -->
+<div class="hero">
+  <div class="text-center">
+      <h1>Bienvenue à la Bibliothèque en Ligne</h1>
+      <p>Trouvez et empruntez vos livres préférés en quelques clics.</p>
+      <a href="#books" class="btn btn-primary">Explorer les Livres</a>
+  </div>
+</div>
+
+<div class="container my-5">
+  <!-- Panier  -->
+  <div class="modal fade" id="cartModal" aria-labelledby="cartModalLabel">
+      <div class="modal-dialog modal-lg cart-modal">
+          <div class="modal-content">
+              <div class="modal-header bg-dark text-white">
+                  <h5 class="modal-title" id="cartModalLabel">Votre Panier</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                  <h4>Articles dans votre panier :</h4>
+                  <ul id="cart-items" class="list-group mb-4"></ul>
+                  <p><strong>Total: <span id="total-price">0</span> €</strong></p>
+              </div>
+              <div class="modal-footer">
+                  <button id="clear-cart-button" class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#confirmationModal">
+                      <i class="fas fa-trash"></i> Annuler la commande
+                  </button>
+                  <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal">
+                      <i class="fas fa-times-circle"></i> Fermer
+                  </button>
+                  <a href="#" class="btn btn-success" data-bs-dismiss="modal">
+                      <i class="fas fa-check-circle"></i> Valider la commande
+                  </a>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+  <!--Annulation -->
+  <div class="modal fade" id="confirmationModal" tabindex="-1" aria-labelledby="confirmationModalLabel" aria-hidden="true"> 
+      <div class="modal-dialog">
+          <div class="modal-content">
+              <div class="modal-header">
+                  <h5 class="modal-title" id="confirmationModalLabel">Confirmation</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                  Êtes-vous sûr de vouloir annuler la commande ? Cette action ne peut pas être annulée.
+              </div>
+              <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                  <button type="button" class="btn btn-danger" id="confirm-clear-cart">Confirmer</button>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  
+  <main>
+
+
+  <!-- About Us Section -->
+  <section id="about" class="about-section">
+      <div class="container text-center">
+          <h2>Qui sommes-nous ?</h2>
+          <div class="row">
+              <div class="col-md-6">
+                  <p>Ma Bibliothèque en Ligne a été fondée avec l'objectif d'apporter une bibliothèque numérique accessible à tous, où que vous soyez. Nous croyons que l'éducation et la culture doivent être accessibles à tous et ce site est un moyen d'encourager la lecture, la découverte et l'apprentissage continu.</p>
+                  <p>Que vous soyez un étudiant, un passionné de littérature, ou simplement curieux, vous trouverez une sélection de livres pour chaque besoin.</p>
+              </div>
+              <div class="col-md-4">
+                  <img src="\assets\livres.png" alt="Library Image">
+              </div>
+          </div>
+      </div>
+  </section>
+   
+ <!-- Section Services -->
+ <section id="services" class="py-5">
+  <div class="container">
+      <h2 class="text-center">Nos Services</h2>
+      <div class="row g-4">
+          <div class="col-md-4 text-center">
+              <div class="p-4 border rounded shadow-sm service-card">
+                  <i class="fas fa-book fa-3x mb-3"></i>
+                  <h5>Prêt de Livres</h5>
+                  <p>Empruntez vos livres préférés, en format physique ou numérique, à tout moment.</p>
+              </div>
+          </div>
+          <div class="col-md-4 text-center">
+              <div class="p-4 border rounded shadow-sm service-card">
+                  <i class="fas fa-laptop fa-3x mb-3"></i>
+                  <h5>Accès Numérique</h5>
+                  <p>Accédez à une collection de livres numériques et de ressources éducatives en ligne.</p>
+              </div>
+          </div>
+          <div class="col-md-4 text-center">
+              <div class="p-4 border rounded shadow-sm service-card">
+                  <i class="fas fa-users fa-3x mb-3"></i>
+                  <h5>Événements & Ateliers</h5>
+                  <p>Participez à des clubs de lecture et à des ateliers éducatifs organisés.</p>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+
+<section id="catalogue" class="catalogue-section bg-light">
+  <div class="container">
+      <h2 class="text-center mb-5">Nos Catégories de Livres</h2>
+      <div class="row g-4">
+          <!-- Category 1: Fiction -->
+          <div class="col-md-4">
+              <div class="card category-card text-center">
+                  <div class="card-body">
+                      <div class="icon mb-3">
+                          <i class="fas fa-book-open"></i>
+                      </div>
+                      <h5>Fiction</h5>
+                      <p>Découvrez des romans fascinants et des histoires .</p>
+                      <a href="fiction.html" class="btn btn-primary">Voir plus</a> <!-- Redirection vers la page Fiction -->
+                  </div>
+              </div>
+          </div>
+          <!-- Category 2: Non-fiction -->
+          <div class="col-md-4">
+              <div class="card category-card text-center">
+                  <div class="card-body">
+                      <div class="icon mb-3">
+                          <i class="fas fa-book"></i>
+                      </div>
+                      <h5>Non-fiction</h5>
+                      <p>Explorez des livres informatifs sur différents sujets.</p>
+                      <a href="non-fiction.html" class="btn btn-primary">Voir plus</a> <!-- Redirection vers la page Non-fiction -->
+                  </div>
+              </div>
+          </div>
+          <!-- Category 3: Science -->
+          <div class="col-md-4">
+              <div class="card category-card text-center">
+                  <div class="card-body">
+                      <div class="icon mb-3">
+                          <i class="fas fa-flask"></i>
+                      </div>
+                      <h5>Science</h5>
+                      <p>Des livres passionnants sur la science et l'innovation.</p>
+                      <a href="\Catalogue\Science.html" class="btn btn-primary">Voir plus</a> <!-- Redirection vers la page Science -->
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+
+
+ 
+<!-- Carousel Section (Featured Books) -->
+<section class="py-2 bg-light">
+  <div class="container">
+      <h2 class="section-title text-white">Livres en Vedette</h2>
+      <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+              <!-- Slide 1 -->
+              <div class="carousel-item active">
+                  <div class="row align-items-center">
+                      <div class="col-md-6">
+                          <img src="https://www.bdfugue.com/media/catalog/product/cache/0d950bd4d3aaddc02a824ea154d9c41e/9/7/9782749958187_1_75_1.jpg" class="d-block w-100" alt="Livre 1">
+                      </div>
+                      <div class="col-md-6 text-black">
+                          <h5>Le Voyage dans le Temps</h5>
+                          <p>Un roman de science-fiction qui explore les mystères du temps.</p>
+                      </div>
+                  </div>
+              </div>
+              <!-- Slide 2 -->
+              <div class="carousel-item">
+                  <div class="row align-items-center">
+                      <div class="col-md-6">
+                          <img src="https://images.epagine.fr/174/9782290391174_1_75.jpg" class="d-block w-100" alt="Livre 2">
+                      </div>
+                      <div class="col-md-6 text-black">
+                          <h5>Les Secrets de l'Histoire</h5>
+                          <p>Un regard fascinant sur les événements marquants du passé.</p>
+                      </div>
+                  </div>
+              </div>
+              <!-- Slide 3 -->
+              <div class="carousel-item">
+                  <div class="row align-items-center">
+                      <div class="col-md-6">
+                          <img src="https://images.epagine.fr/is/5449/9789938964523_1_75.jpg" class="d-block w-100" alt="Livre 3">
+                      </div>
+                      <div class="col-md-6 text-black">
+                          <h5>Les Mystères de l'Univers</h5>
+                          <p>Un ouvrage sur les découvertes récentes dans le monde de la physique et de l'astronomie.</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" style="background-color: black;" aria-hidden="true"></span>
+            <span class="visually-hidden">Précédent</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+            <span class="carousel-control-next-icon" style="background-color: black;" aria-hidden="true"></span>
+            <span class="visually-hidden">Suivant</span>
+        </button>
+        
+      </div>
+  </div>
+</section>
+
+
+  </main>
+
+  <footer class="bg-dark text-white text-center py-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <h5 class="mb-3">Informations de Contact</h5>
+                <ul class="list-unstyled">
+                    <li><strong>Adresse :</strong> 123 rue Principale, Anytown, Pays</li>
+                    <li><strong>Téléphone :</strong> +216 51 511 020</li>
+                    <li><strong>Email :</strong> contact@votreentreprise.com</li>
+                </ul>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <h5 class="mb-3">Suivez-nous</h5>
+                <a href="#" class="btn btn-outline-primary me-2"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="btn btn-outline-primary me-2"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="btn btn-outline-primary me-2"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="btn btn-outline-primary"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="text-center mt-3">
+            <p class="mb-0">&copy; 2024 Ma Bibliothèque. Tous droits réservés.</p>
+        </div>
+    </div>
+    <a href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a>
+  </footer>
+
+  <!--Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="Home.js">
+
+  </script>
+</body>
+</html>

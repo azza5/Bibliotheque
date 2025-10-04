@@ -1,0 +1,108 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f8f9fa; /* Couleur de fond */
+    padding: 20px; /* Ajout pour éviter que le contenu touche les bords sur mobile */
+}
+.form-label {
+    font-weight: bold;
+    color: #555;
+}
+
+.login-box {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    padding: 40px;
+    width: 100%;
+    max-width: 600px; /* Largeur maximale augmentée */
+}
+
+.login-box h3 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2rem;
+    color: #333;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-control {
+    border-radius: 8px; /* Coins plus arrondis */
+    box-shadow: none;
+    border: 1px solid #ccc; /* Couleur douce pour les bordures */
+    padding: 15px; /* Espacement interne augmenté */
+    width: 100%;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.5); /* Effet d'accentuation */
+}
+
+.btn-success {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+    padding: 15px;
+    font-size: 1.2rem; /* Police agrandie */
+    font-weight: bold;
+    width: 100%;
+    border-radius: 8px; /* Coins arrondis */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-success:hover {
+    background-color: #256027;
+    transform: scale(1.03); /* Légère mise en avant */
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 1rem;
+    color: #555;
+}
+
+.footer a {
+    color: #4CAF50;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: #45a049;
+}
+
+
+
+@media (max-width: 576px) {
+    .login-box {
+        padding: 20px;
+        background-color: #d6dde4;
+    }
+
+    .btn-success {
+        font-size: 1rem;
+        padding: 12px;
+    }
+    footer .text-end {
+        text-align: center !important;
+        margin-top: 10px;
+    }
+}
+

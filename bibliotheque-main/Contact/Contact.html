@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Ma Bibliothèque</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="Contact.css" rel="stylesheet">
+   
+</head>
+<body>
+    <!-- Header -->
+    <header style="background-color: #1e272e; color: white; position: fixed; top: 0; width: 100%; z-index: 1030;" class="py-3 shadow-sm">
+        <div class="container d-flex justify-content-between align-items-center">
+          <div class="logo fs-3">📚 Ma Bibliothèque</div>
+    
+          
+              <!-- Navigation -->
+              <nav>
+                <ul class="nav d-flex align-items-center"> <!-- Utilisation de d-flex pour aligner horizontalement -->
+                  <li class="nav-item"><a class="nav-link text-white" href="/Home/Home.html">Accueil</a></li>
+              
+                  <a class="nav-link text-white dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Catalogue
+                  </a>
+                  <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                      <li><a class="dropdown-item" href="fiction.html">Fiction</a></li>
+                      <li><a class="dropdown-item" href="non-fiction.html">Non-fiction</a></li>
+                      <li><a class="dropdown-item" href="/Catalogue/Science.html">Science</a></li>
+                      <li><a class="dropdown-item" href="history.html">Histoire</a></li>
+                      <li><a class="dropdown-item" href="mystery.html">Mystère</a></li>
+                  </ul>
+            
+                  <li class="nav-item"><a class="nav-link text-white" href="/Contact/Contact.html">Contact</a></li>
+                  <li class="nav-item"><a class="nav-link text-white" href="#services">Service</a></li>
+          
+                  
+                  <li class="nav-item ms-auto"> 
+                    <a class="nav-link text-white" href="/Login/Login.html">
+                      <i class="fas fa-user-circle" style="font-size: 24px; margin-right: 5px;"></i>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
+          </header>
+
+    <!-- Contenu principal -->
+    <main class="container mt-5 pt-5">
+        <div class="row">
+            
+            <div class="col-md-8 offset-md-2">
+                <h2 class="mb-4">Contactez-Nous</h2>
+                <form id="contactForm">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Votre Nom</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-user"></i></span>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Votre Nom" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Votre Email</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Votre Email" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Votre Message</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-comment"></i></span>
+                            <textarea class="form-control" id="message" name="message" rows="4" placeholder="Votre Message" required></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Envoyer le Message</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-md-6">
+                    <h5 class="mb-3">Informations de Contact</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>Adresse :</strong> 123 rue Principale, Anytown, Pays</li>
+                        <li><strong>Téléphone :</strong> +216 51 511 020</li>
+                        <li><strong>Email :</strong> contact@votreentreprise.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5 class="mb-3">Suivez-nous</h5>
+                    <a href="#" class="btn btn-outline-primary me-2"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="btn btn-outline-primary me-2"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="btn btn-outline-primary me-2"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="btn btn-outline-primary"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                <p class="mb-0">&copy; 2024 Ma Bibliothèque. Tous droits réservés.</p>
+                <a href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a>
+            </div>
+           
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Merci pour votre message ! Nous reviendrons vers vous bientôt.');
+       
+        
+          document.getElementById('contactForm').reset();
+        });
+    </script>
+</body>
+</html>

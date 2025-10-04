@@ -1,0 +1,65 @@
+
+/* S'assurer que le body prend toute la hauteur de la fenêtre */
+html, body {
+    height: 100%;
+}
+
+/* Contenu principal : doit prendre tout l'espace restant */
+main {
+    min-height: calc(100vh - 100px); /* Ajuster la hauteur en fonction de la taille du header et footer */
+}
+
+/* Footer : s'assurer qu'il est toujours au bas de la page */
+footer {
+    margin-top: auto;
+}
+
+@media (max-width: 576px) {
+
+    .logo {
+        font-size: 1.5rem;
+        padding: 10px;
+    }
+    
+
+    /* Formulaire : Largeur ajustée */
+    .form-control {
+        font-size: 1rem;
+        padding: 12px;
+    }
+    
+    .input-group-text {
+        padding: 0.75rem;
+    }
+
+    footer {
+        text-align: center;
+    }
+
+    footer .container {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .list-unstyled li {
+        margin-bottom: 5px;
+    }
+
+    body{
+        background-color: rgb(179, 210, 210);
+    }
+}
+
+/* Styles pour les grands écrans (tablettes et plus) */
+@media (min-width: 576px) {
+  
+    .logo {
+        font-size: 2rem;
+    }
+    
+
+    .container {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+}
